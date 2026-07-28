@@ -1,0 +1,330 @@
+/* src/components/AnalyticsTable/AnalyticsTable.css
+   ─────────────────────────────────────────────────────────────────────────────
+   Styles for the "All URLs" analytics dashboard section.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Section wrapper ────────────────────────────────────────────────────────── */
+.analytics {
+  width: 100%;
+}
+
+/* ── Toggle button ──────────────────────────────────────────────────────────── */
+.analytics__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  color: var(--clr-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  gap: var(--space-3);
+}
+
+.analytics__toggle:hover {
+  background: var(--clr-surface-hover);
+  border-color: var(--clr-border-focus);
+  color: var(--clr-text-primary);
+}
+
+.analytics__toggle-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.analytics__toggle svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.analytics__toggle-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: rgba(139,92,246,0.15);
+  color: var(--clr-accent-3);
+  border: 1px solid rgba(139,92,246,0.25);
+}
+
+.analytics__toggle-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--clr-text-muted);
+  transition: transform var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.analytics__toggle-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ── Panel ──────────────────────────────────────────────────────────────────── */
+.analytics__panel {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  overflow: hidden;
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* ── Panel header (refresh + count) ────────────────────────────────────────── */
+.analytics__panel-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.analytics__panel-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.analytics__refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-accent-3);
+  background: none;
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  cursor: pointer;
+}
+
+.analytics__refresh-btn:hover {
+  background: rgba(139,92,246,0.1);
+  color: var(--clr-accent-1);
+}
+
+.analytics__refresh-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.analytics__refresh-btn--spinning svg {
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Loader / Error / Empty states ─────────────────────────────────────────── */
+.analytics__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  color: var(--clr-text-muted);
+  text-align: center;
+}
+
+.analytics__state svg {
+  width: 36px;
+  height: 36px;
+  opacity: 0.4;
+}
+
+.analytics__state p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.analytics__state--error p { color: var(--clr-error); }
+
+/* ── Table scroll wrapper ───────────────────────────────────────────────────── */
+.analytics__table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────────── */
+.analytics__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.analytics__table th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  border-bottom: 1px solid var(--clr-border);
+  white-space: nowrap;
+  background: rgba(255,255,255,0.02);
+}
+
+.analytics__table td {
+  padding: var(--space-3) var(--space-4);
+  color: var(--clr-text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+  max-width: 0; /* allows cells to truncate */
+}
+
+.analytics__table tr:last-child td { border-bottom: none; }
+
+.analytics__table tr:hover td {
+  background: rgba(255,255,255,0.02);
+  color: var(--clr-text-primary);
+}
+
+/* Column-specific styles */
+.analytics__col-original {
+  min-width: 180px;
+  width: 35%;
+}
+
+.analytics__col-short {
+  min-width: 120px;
+  width: 22%;
+}
+
+.analytics__col-clicks {
+  min-width: 80px;
+  width: 12%;
+  text-align: center !important;
+}
+
+.analytics__col-date {
+  min-width: 110px;
+  width: 15%;
+  white-space: nowrap;
+}
+
+.analytics__col-actions {
+  min-width: 90px;
+  width: 16%;
+  text-align: right !important;
+}
+
+/* Truncated cell text */
+.analytics__cell-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* Short URL link in table */
+.analytics__short-link {
+  color: var(--clr-accent-3);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+.analytics__short-link:hover { color: var(--clr-accent-1); text-decoration: underline; }
+
+/* Clicks badge */
+.analytics__clicks-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 2px var(--space-2);
+  background: rgba(139,92,246,0.12);
+  border: 1px solid rgba(139,92,246,0.2);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--clr-accent-3);
+}
+
+/* ── Row action buttons ─────────────────────────────────────────────────────── */
+.analytics__row-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.analytics__icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.analytics__icon-btn svg { width: 13px; height: 13px; }
+
+.analytics__icon-btn:hover {
+  background: rgba(139,92,246,0.1);
+  border-color: var(--clr-accent-1);
+  color: var(--clr-accent-3);
+}
+
+.analytics__icon-btn--delete:hover {
+  background: rgba(244,63,94,0.1);
+  border-color: rgba(244,63,94,0.4);
+  color: var(--clr-error);
+}
+
+/* ── Pagination ─────────────────────────────────────────────────────────────── */
+.analytics__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--clr-border);
+}
+
+.analytics__page-info {
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+}
+
+.analytics__page-btn {
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.analytics__page-btn:hover:not(:disabled) {
+  background: rgba(139,92,246,0.1);
+  border-color: var(--clr-accent-1);
+  color: var(--clr-accent-3);
+}
+
+.analytics__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .analytics__table th,
+  .analytics__table td { padding: var(--space-2) var(--space-3); }
+  .analytics__col-date { display: none; }
+}
